@@ -721,8 +721,8 @@
                 <a href="https://www.scribd.com/document/1008354005/FACEAI-Project-Report-Professional" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-zinc-900 hover:bg-[#22D3EE] hover:text-black text-white border border-white/15 font-mono text-xs uppercase tracking-wider transition-all">
                   FACEAI PAPER ↗
                 </a>
-                <a href="mailto:kakonroy.sust@gmail.com" class="px-4 py-2 rounded-full bg-zinc-900 hover:bg-white hover:text-black text-zinc-300 border border-white/15 font-mono text-xs uppercase tracking-wider transition-all">
-                  kakonroy.sust@gmail.com
+                <a href="mailto:kakonroy150636@gmail.com" class="px-4 py-2 rounded-full bg-zinc-900 hover:bg-white hover:text-black text-zinc-300 border border-white/15 font-mono text-xs uppercase tracking-wider transition-all">
+                  kakonroy150636@gmail.com
                 </a>
               </div>
             </div>
@@ -910,8 +910,19 @@
             LET'S <span class="text-[#22D3EE]">TALK.</span>
           </h2>
           <p class="text-sm sm:text-base text-zinc-400 mt-3 max-w-xl mx-auto">
-            Have a visionary web application, AI computer vision pipeline, or embedded hardware system in mind? Drop a message below or reach out directly at <a href="mailto:kakonroy.sust@gmail.com" class="text-white underline hover:text-[#22D3EE]">kakonroy.sust@gmail.com</a>.
+            Have a project in mind? Use the contact links below or send a message through your email app.
           </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+          <a href="mailto:kakonroy150636@gmail.com" class="k-card group block rounded-2xl p-5 border border-white/15 hover:border-[#22D3EE]/60 transition-colors">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.3em] text-[#10B981] mb-2">Email</span>
+            <span class="text-sm sm:text-base font-semibold text-white group-hover:text-[#22D3EE]">kakonroy150636@gmail.com</span>
+          </a>
+          <a href="tel:+8801836961407" class="k-card group block rounded-2xl p-5 border border-white/15 hover:border-[#22D3EE]/60 transition-colors">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.3em] text-[#10B981] mb-2">Phone</span>
+            <span class="text-sm sm:text-base font-semibold text-white group-hover:text-[#22D3EE]">01836961407</span>
+          </a>
         </div>
 
         <div class="k-card rounded-[28px] p-8 sm:p-12 border border-white/15">
@@ -951,8 +962,9 @@
               <textarea id="form-message" rows="4" required placeholder="Tell me about your visionary project..." class="w-full px-4 py-3.5 rounded-xl bg-[#27272A] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-[#22D3EE] transition-colors"></textarea>
             </div>
 
+            <p class="text-xs text-zinc-400">This opens your email app with the message ready for you to review and send.</p>
             <button id="submit-btn" type="submit" class="w-full py-4 rounded-xl bg-white hover:bg-[#10B981] text-black font-display font-black text-xs sm:text-sm uppercase tracking-widest transition-all shadow-xl">
-              Send Message
+              Open Email App
             </button>
           </form>
         </div>
@@ -975,7 +987,8 @@
         <a href="https://kakonroy.dev/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">kakonroy.dev ↗</a>
         <a href="https://kroybd.netlify.app" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">kroybd.netlify.app ↗</a>
         <a href="https://github.com/kakonRoy150636" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub ↗</a>
-        <a href="mailto:kakonroy.sust@gmail.com" class="hover:text-white transition-colors">kakonroy.sust@gmail.com</a>
+        <a href="mailto:kakonroy150636@gmail.com" class="hover:text-white transition-colors">kakonroy150636@gmail.com</a>
+        <a href="tel:+8801836961407" class="hover:text-white transition-colors">01836961407</a>
       </div>
     </div>
   </footer>
@@ -1452,9 +1465,13 @@
       contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('form-name').value.trim();
+        const email = document.getElementById('form-email').value.trim();
         const domain = document.getElementById('form-project').value;
-        showToast(`Thanks ${name || 'there'}! Inquiry for "${domain}" prepared for kakonroy.sust@gmail.com.`, 'success');
-        contactForm.reset();
+        const message = document.getElementById('form-message').value.trim();
+        const subject = encodeURIComponent(`Portfolio inquiry: ${domain}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+        window.location.href = `mailto:kakonroy150636@gmail.com?subject=${subject}&body=${body}`;
+        showToast('Your email app should open with this message.', 'info');
       });
     }
   </script>
